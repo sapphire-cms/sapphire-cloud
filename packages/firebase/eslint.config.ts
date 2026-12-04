@@ -9,7 +9,7 @@ export default defineConfig([
       'import/no-unresolved': [
         'error',
         {
-          ignore: ['firebase-functions/params'],
+          ignore: ['firebase-functions/params', 'firebase-functions/options'],
         },
       ],
     },

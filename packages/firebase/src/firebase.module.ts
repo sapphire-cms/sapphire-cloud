@@ -33,6 +33,13 @@ const moduleParamsDef = [
     required: false,
     description: 'Service Account private key.',
   },
+  // TODO: apply enum to this param
+  {
+    name: 'memory',
+    type: 'string',
+    required: false,
+    description: 'Memory to allocate to CMS container in MiB. Defaults to `256MiB`',
+  },
 ] as const satisfies ParamDef[];
 
 const _params = getBuildParamsType(moduleParamsDef);

@@ -1,16 +1,23 @@
 import { staticBootstrap } from '@sapphire-cms/bundle';
-import { BootstrapError, CmsConfig, CmsLoader } from '@sapphire-cms/core';
+import { BootstrapError, CmsConfig, CmsLoader, id, ModuleConfig } from '@sapphire-cms/core';
 import { PlatformBuilder } from '@tsed/platform-http';
 import { SyncOutcome } from 'defectless';
 import * as functions from 'firebase-functions';
+import { setGlobalOptions } from 'firebase-functions';
+import { MemoryOption } from 'firebase-functions/options';
 import { defineSecret } from 'firebase-functions/params';
 import FirebasePlatformLayer from './firebase-platform.layer';
+import type { FirebaseModuleParams } from './firebase.module';
 
 const envVarRegex = /\${\s*env.([A-Za-z_$][A-Za-z0-9_$]*)\s*}/;
 let secrets: string[] = [];
 
 (staticBootstrap.getCmsConfig() as SyncOutcome<CmsConfig, BootstrapError>).matchSync(
   (cmsConfig) => {
+    setGlobalOptions({
+      memory: allocatedMemory(cmsConfig),
+    });
+
     secrets = findSecrets(cmsConfig);
   },
   (err) => {
@@ -47,6 +54,13 @@ export const sapphire = functions.https.onRequest({ secrets }, (req, res) => {
   platform!.callback(req, res);
   logMemory('request');
 });
+
+function allocatedMemory(cmsConfig: CmsConfig): MemoryOption {
+  const firebaseConfig: ModuleConfig | undefined = cmsConfig.config.modules.filter(
+    (moduleConfig) => moduleConfig.module === id`firebase`,
+  )[0];
+  return ((firebaseConfig?.config as FirebaseModuleParams)?.memory as MemoryOption) ?? '256MiB';
+}
 
 function findSecrets(cmsConfig: CmsConfig): string[] {
   const secrets: string[] = [];
