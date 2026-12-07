@@ -15,7 +15,6 @@ const config: rollup.RollupOptions[] = [
     plugins: [
       typescript({
         tsconfig: './tsconfig.json',
-        experimentalDecorators: true,
       }),
       json(),
     ],
@@ -45,7 +44,6 @@ const config: rollup.RollupOptions[] = [
     plugins: [
       typescript({
         tsconfig: './tsconfig.json',
-        experimentalDecorators: true,
       }),
       json(),
     ],

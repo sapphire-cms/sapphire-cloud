@@ -9,20 +9,20 @@ import {
   PersistenceLayer,
 } from '@sapphire-cms/core';
 import { Outcome, program, Program, success } from 'defectless';
-import { AppOptions, firestore } from 'firebase-admin';
-// eslint-disable-next-line import/no-unresolved
+import type { AppOptions } from 'firebase-admin/app';
 import { cert, initializeApp } from 'firebase-admin/app';
-// eslint-disable-next-line import/no-unresolved
 import { getFirestore } from 'firebase-admin/firestore';
+import type {
+  Firestore,
+  DocumentReference,
+  CollectionReference,
+  DocumentData,
+  QuerySnapshot,
+  WriteBatch,
+} from 'firebase-admin/firestore';
 import { v4 as uuidv4 } from 'uuid';
 import * as packageJson from '../package.json';
 import { FirebaseModuleParams } from './firebase.module';
-import Firestore = firestore.Firestore;
-import DocumentReference = firestore.DocumentReference;
-import CollectionReference = firestore.CollectionReference;
-import DocumentData = firestore.DocumentData;
-import QuerySnapshot = firestore.QuerySnapshot;
-import WriteBatch = firestore.WriteBatch;
 
 export default class FirestorePersistenceLayer implements PersistenceLayer<FirebaseModuleParams> {
   private readonly db: Firestore;
@@ -414,8 +414,7 @@ export default class FirestorePersistenceLayer implements PersistenceLayer<Fireb
       docRef = docRef.doc(node).collection('children');
     }
 
-    docRef = docRef.doc(documentId).collection('variants').doc(variant);
-    return docRef;
+    return docRef.doc(documentId).collection('variants').doc(variant);
   }
 
   private listCollectionDocuments(
